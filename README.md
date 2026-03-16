@@ -27,7 +27,7 @@
  
 Service provider connects you to the internet
 
-![](deciding_if_in_cloud.png)
+![](images/deciding_if_in_cloud.png)
 
 ## Differences between on-prem and the cloud?
  
@@ -65,7 +65,7 @@ Service provider connects you to the internet
  * **SaaS**: Sofrtware as a Service
    * You simply use the software through the internet, while the provider manages everything.
   
-![](cloud_services.png)
+![](images/cloud_services.png)
 
 
 
@@ -105,7 +105,7 @@ Service provider connects you to the internet
   * Pricing clculators
   * Total cost of ownership (TCO) calculator 
 
-     ![TCO example](tco.png)
+     ![TCO example](images/tco.png)
 
 * Depends on the organisation - deep analysis is usually required
 
@@ -117,7 +117,7 @@ Service provider connects you to the internet
 
 
 ## Marketshare - Who are the biggest cloud providers?
-![Cloud providers](cloud_providers.png)
+![Cloud providers](images/cloud_providers.png)
  
 ## Which cloud provider do you think might be the best?
  * AWS, more migrating to Azure 
