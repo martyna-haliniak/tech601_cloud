@@ -1,5 +1,23 @@
 # Intro to Cloud
 
+- [Intro to Cloud](#intro-to-cloud)
+  - [What is cloud computing?](#what-is-cloud-computing)
+  - [How do we know if something is in the cloud?](#how-do-we-know-if-something-is-in-the-cloud)
+  - [Differences between on-prem and the cloud?](#differences-between-on-prem-and-the-cloud)
+  - [4 deployment models of cloud: private vs public vs hybrid vs multi-cloud](#4-deployment-models-of-cloud-private-vs-public-vs-hybrid-vs-multi-cloud)
+  - [Types of cloud services: IaaS, PaaS, SaaS](#types-of-cloud-services-iaas-paas-saas)
+  - [Key Advantages of Cloud Computing](#key-advantages-of-cloud-computing)
+  - [Key Disadvantages of Cloud Computing:](#key-disadvantages-of-cloud-computing)
+    - [Difference between OpEx vs CapEx and how it relates the cloud](#difference-between-opex-vs-capex-and-how-it-relates-the-cloud)
+    - [Is migrating to the cloud always cheaper?](#is-migrating-to-the-cloud-always-cheaper)
+    - [Guaranteed levels of service](#guaranteed-levels-of-service)
+  - [Marketshare - Who are the biggest cloud providers?](#marketshare---who-are-the-biggest-cloud-providers)
+  - [Which cloud provider do you think might be the best?](#which-cloud-provider-do-you-think-might-be-the-best)
+  - [What sorts of things do you usually need to pay for when using the cloud?](#what-sorts-of-things-do-you-usually-need-to-pay-for-when-using-the-cloud)
+  - [Note about virtual networks on AWS/Azure](#note-about-virtual-networks-on-awsazure)
+
+
+
 ## What is cloud computing?
 
 - on-demand deliver of computing power, database, storage, application services
@@ -114,5 +132,10 @@ Service provider connects you to the internet
   * memory (RAM?)
   * storage 
 * network traffic - may need to pay for outgoing traffic (egress), especially when data needs to cross different networks in different geographical regions (not really incoming)
-* anythin in limited supply, e.g. public IP addresses
+* anything in limited supply, e.g. public IP addresses
 
+## Note about virtual networks on AWS/Azure
+
+* AWS has a default VPC (Virtual Private Cloud, similar to Azure Virtual Networks) that's automatically been creatd for you in every region
+
+* On Azure, there is NOT a default Virtual Network ready for you to use in every region - if you want a Virtual Network, you need to create it
