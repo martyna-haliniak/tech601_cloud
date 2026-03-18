@@ -6,7 +6,7 @@
   - [What is Bash?](#what-is-bash)
   - [What is a shell?](#what-is-a-shell)
   - [Shell commands](#shell-commands)
-  - [Bash scripts, ngix](#bash-scripts-ngix)
+  - [Bash scripts: installing nginx](#bash-scripts-installing-nginx)
 
 <br> 
 
@@ -136,58 +136,139 @@ Check current used: `whoami` (ubuntu)
     Here the /$ means we're in root and /~ means home dir
 
 
-## Bash scripts, ngix
+## Bash scripts: installing nginx
 
 * `sudo apt update` 
 
 * `sudo apt upgrade -y` 
 * `sudo apt install nginx -y` 
 
-* `systemctl status nginx` 
+* `systemctl status nginx` - check if nginx was installed (enabled and running)
 
-* `systemctl is-enabled nginx` 
-* `sudo systemctl enable nginx`
-*  `sudo systemctl restart nginx`
-*  `systemctl stop nginx` 
-*  `systemctl start nginx` 
-*  `nano install_nginx.sh` 
-*  `ls -l` 
-*  `chmod +x install_nginx.sh` 
-*  `./install_nginx.sh` 
-*  `cat install_nginx.sh` 
+  * To ckeck from the VM instance page, copy public IP address and paste into new tab. Clicking on it won't work as it automatically opens a https link instead of http.
+  
+* `systemctl is-enabled nginx` - check if enabled (sometimes done automatically when installing)
+* `sudo systemctl enable nginx` - enables nginx (sometimes won't automatically be enabled after intallation)
+  
+*  `sudo systemctl restart nginx` - stops and starts it (might be needed if e.g. config gets changed)
+*  `sudo systemctl stop nginx` - stops it, check if says inactive in the output
+*  `sudo systemctl start nginx` - starts it
+*  `nano install_nginx.sh` - copy .sh file content into new file in linux
+*  `ls -l` - check permissions for install_nginx.sh to be able to run the script ('x' might be missing)
+*  `chmod +x install_nginx.sh` - add execute (x) permissions if missing 
+*  `./install_nginx.sh` - run script ( path needs to be specified, if script file name doesn't complete it means 'x' permissions are missing)
+  
+*  `cat install_nginx.sh` - view script
+
+
+  
+Bash script:
+
+```sh
+  #!/bin/bash 
+
+  
+
+  # update 
+
+  sudo apt update -y 
+
+  
+
+  # upgrade 
+
+  sudo apt upgrade -y 
+
+  
+
+  # install nginx 
+
+  sudo apt install nginx -y 
+
+  
+
+  # restart nginx 
+
+  sudo systemctl restart nginx 
+
+  
+
+  # enable nginx 
+
+  sudo systemctl enable nginx 
+```
+
 
 ---
+1. printenv: Used to display all environment variables. 0:31
 
-* `install-nginx.sh` Bash script used in recording 
+2. echo: Used to print variable values to the screen (e.g., `echo $MYNAME`). 5:59
 
-    #!/bin/bash 
+3. export: Used to set environment variables (e.g., `export MYNAME=ramon`). 7:52
 
-    
+4. unset: Used to clear an environment variable. 13:05
 
-    # update 
+5. nano .bashrc: Used to edit the `.bashrc` file. 18:23
 
-    sudo apt update -y 
+6. source .bashrc: Used to reload the `.bashrc` file. 20:45
 
-    
+Code Pasted into Files
 
-    # upgrade 
+7. .bashrc file:
 
-    sudo apt upgrade -y 
+8. `export MYNAME="Ramon is persistent"` was added to the bottom of `.bashrc` to make the environment variable persistent. 19:14
 
-    
+--- 
 
-    # install nginx 
+Notes taken in the recording
 
-    sudo apt install nginx -y 
+What is process?
 
-    
+· A program that is been loaded into RAM and currently being processed by the CPU
 
-    # restart nginx 
+· Although it looks like many processes are running concurrently (at the same time), a single-core CPU can only run one process at a time
 
-    sudo systemctl restart nginx 
+· Because Linux quickly switches between the running processes, it appears like they many processes are being run concurrently
 
-    
+· multi-core CPUs can run/execute more than one process concurrently
 
-    # enable nginx 
+Two types of processes
 
-    sudo systemctl enable nginx 
+· User processes
+
+· System processes
+
+o most processes running are system processes
+
+o they usually don't provide an application or interface for the end user to use
+
+o they provide services like:
+
+§ a web server
+
+§ FTP server
+
+§ a file service
+
+§ a print service
+
+§ a logging service
+
+
+§ Commands used in the recording
+
+1. `ps` (including options: `ps`, `ps -A`, `ps -E`, `ps aux`) 
+
+2. `top` (with sorting options: `Shift+M` for memory, `Shift+N` for newest process, `Shift+P` for CPU) 
+
+3. `htop` 
+
+4. `systemctl` (including: `systemctl status nginx`, `systemctl start nginx`, `systemctl stop nginx`, `systemctl restart nginx`, `systemctl enable nginx`, `systemctl disable nginx`) 
+
+5. `kill` (with levels: `kill -1`, `kill -15`, `kill -9`, and default `kill`)
+
+6. `sleep` (used as: `sleep 3`, `sleep 5000`, `sleep 7000`, `sleep 9000`, `sleep 30`)
+
+7. `jobs` (including: `jobs`, `jobs -l`) 
+
+8. `Ctrl+C`, `Ctrl+Z`, `q` (used to break out of terminal engagement) 
